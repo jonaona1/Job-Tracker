@@ -1,0 +1,151 @@
+/* Theme colors */
+:root {
+  --purple-dark: #2d1b69;
+  --purple: #6a28d9;
+  --purple-light: #f3f0ff;
+  --border: #e0d8f5;
+}
+
+/* Page */
+html {
+  font-size: 16px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--purple-light);
+  color: var(--purple-dark);
+}
+
+body > .container {
+  flex: 1;
+}
+
+main a:not(.btn) {
+  color: var(--purple);
+}
+
+/* Menu and footer */
+.navbar,
+.footer {
+  background: linear-gradient(90deg, var(--purple-dark), var(--purple));
+}
+
+.navbar .navbar-nav .nav-link {
+  color: white;
+}
+
+.navbar .navbar-nav .nav-link:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.footer {
+  margin-top: 3rem;
+  padding: 1rem 0;
+  color: white;
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: white;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--purple);
+  border-color: var(--purple);
+}
+
+.btn-outline-primary {
+  color: var(--purple);
+  border-color: var(--purple);
+}
+
+.btn-outline-primary:hover {
+  color: white;
+  background-color: var(--purple);
+  border-color: var(--purple);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-outline-primary:active {
+  color: white;
+  background-color: var(--purple-dark);
+  border-color: var(--purple-dark);
+}
+
+.btn-primary:focus,
+.btn-outline-primary:focus {
+  box-shadow: 0 0 0 0.2rem rgba(106, 40, 217, 0.35);
+}
+
+/* White boxes around forms and the list */
+.panel {
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.panel-form {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.panel-account {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* Forms */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 0.2rem rgba(106, 40, 217, 0.2);
+}
+
+.form-check-input:checked {
+  background-color: var(--purple);
+  border-color: var(--purple);
+}
+
+/* Job list */
+.job-table {
+  min-width: 760px;
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+.job-table th {
+  color: var(--purple-dark);
+  white-space: nowrap;
+}
+
+.job-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.job-table .notes {
+  max-width: 260px;
+  overflow-wrap: anywhere;
+}
+
+/* Status labels */
+.status {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-applied { background: #dbeafe; color: #1e40af; }
+.status-interview { background: #fef3c7; color: #854d0e; }
+.status-offer { background: #dcfce7; color: #166534; }
+.status-rejected { background: #fee2e2; color: #991b1b; }

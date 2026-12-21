@@ -1,0 +1,84 @@
+@model IEnumerable<Web.JobTracker.Models.JobApplication>
+@{
+    ViewData["Title"] = "My Applications";
+    var currentStatus = ViewBag.CurrentStatus as string;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h2 mb-0">My Job Applications</h1>
+    <a href="/Jobs/Create" class="btn btn-primary">+ Add Application</a>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a href="/Jobs" class="btn btn-sm @(string.IsNullOrEmpty(currentStatus) ? "btn-primary" : "btn-outline-primary")">All</a>
+    @foreach (var s in Enum.GetNames<AppStatus>())
+    {
+        <a href="/Jobs?status=@s" class="btn btn-sm @(currentStatus == s ? "btn-primary" : "btn-outline-primary")">@s</a>
+    }
+</div>
+
+<div class="panel">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-4">
+            @if (string.IsNullOrEmpty(currentStatus))
+            {
+                <h2 class="h5">No applications yet</h2>
+                <p class="mb-0">Add the first job you applied for and it will show up here.</p>
+            }
+            else
+            {
+                <h2 class="h5">No applications with this status</h2>
+                <p class="mb-0"><a href="/Jobs">Show all applications</a></p>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table job-table">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Date Applied</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var job in Model)
+                    {
+                        // Only show web links, so a saved address can't run code in the page
+                        var hasLink = Uri.TryCreate(job.JobUrl, UriKind.Absolute, out var link)
+                            && (link.Scheme == Uri.UriSchemeHttp || link.Scheme == Uri.UriSchemeHttps);
+                        <tr>
+                            <td class="fw-bold">@job.Company</td>
+                            <td>
+                                @job.Role
+                                @if (hasLink)
+                                {
+                                    <div><a href="@job.JobUrl" target="_blank" rel="noopener noreferrer" class="small">View job</a></div>
+                                }
+                            </td>
+                            <td><span class="status status-@job.Status.ToString().ToLowerInvariant()">@job.Status</span></td>
+                            <td class="text-nowrap">@job.DateApplied.ToString("dd MMM yyyy")</td>
+                            <td class="notes">@job.Notes</td>
+                            <td class="text-nowrap">
+                                <a href="/Jobs/Edit/@job.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <form method="post" action="/Jobs/Delete/@job.Id" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Delete this application?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-5 fw-bold">Welcome to JobTracker</h1>
+    <p class="lead mt-3 mb-4">Track your job applications in one place. Never lose track of where you applied.</p>
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <a href="/Jobs" class="btn btn-primary btn-lg">View my applications</a>
+    }
+    else
+    {
+        <a href="/Identity/Account/Register" class="btn btn-primary btn-lg me-2">Register</a>
+        <a href="/Identity/Account/Login" class="btn btn-outline-primary btn-lg">Log in</a>
+    }
+</div>
